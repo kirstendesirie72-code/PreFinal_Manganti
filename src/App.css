@@ -1,42 +1,401 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
+/* -------------------- */
+/* Global Reset & Styles */
+/* -------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #fff;
+  color: #333;
+  line-height: 1.5;
+  font-size: 16px;
+}
+
+/* -------------------- */
+/* Navbar */
+/* -------------------- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #fff0f6;
+  border-bottom: 2px solid hotpink;
+  flex-wrap: wrap;
+}
+
+.navbar-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: hotpink;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  text-decoration: none;
+  color: hotpink;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav-item:hover {
+  color: #ff66b2;
+}
+
+.nav-item.active {
+  border-bottom: 2px solid hotpink;
+  padding-bottom: 0.2rem;
+}
+
+.cart-badge {
+  background-color: hotpink;
+  color: #fff;
+  font-size: 0.7rem;
+  border-radius: 50%;
+  padding: 0.2rem 0.5rem;
+  margin-left: 0.3rem;
+}
+
+/* -------------------- */
+/* Forms (Add Product) */
+/* -------------------- */
+form.form {
+  max-width: 500px;
+  margin: 2rem auto;
   padding: 2rem;
+  border: 2px solid hotpink;
+  border-radius: 12px;
+  background-color: #fff0f6;
+}
+
+form h2 {
+  margin-bottom: 1rem;
+  color: hotpink;
   text-align: center;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
-}
-
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+form input,
+form textarea,
+form select,
+form button {
+  display: block;
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+form button {
+  background-color: hotpink;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+form button:hover {
+  background-color: #ff66b2;
+}
+
+/* -------------------- */
+/* Product List & Cards */
+/* -------------------- */
+.filter-bar {
+  max-width: 1200px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.filter-bar select {
+  margin-left: 0.5rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.grid {
+  max-width: 1200px;
+  margin: 1rem auto;
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  padding: 0 1rem;
 }
 
 .card {
-  padding: 2em;
+  background-color: #fff0f6;
+  border: 2px solid hotpink;
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.read-the-docs {
-  color: #888;
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
+}
+
+.card.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.card img {
+  max-width: 100%;
+  border-radius: 8px;
+}
+
+.qty-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.qty-controls button {
+  width: 30px;
+  height: 30px;
+  background-color: hotpink;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.qty-controls button:hover {
+  background-color: #ff66b2;
+}
+
+.qty-controls span {
+  min-width: 20px;
+  display: inline-block;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.actions button,
+.actions .view-btn {
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.actions button {
+  background-color: hotpink;
+  color: white;
+  transition: background 0.2s;
+}
+
+.actions button:hover {
+  background-color: #ff66b2;
+}
+
+.actions .view-btn {
+  background-color: #fff;
+  color: hotpink;
+  border: 1px solid hotpink;
+  transition: background 0.2s, color 0.2s;
+}
+
+.actions .view-btn:hover {
+  background-color: hotpink;
+  color: white;
+}
+
+.empty {
+  text-align: center;
+  margin: 2rem 0;
+  font-size: 1.2rem;
+  color: #ff66b2;
+}
+
+/* -------------------- */
+/* Product Detail */
+/* -------------------- */
+.detail {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 1rem;
+  display: flex;
+  gap: 2rem;
+  border: 2px solid hotpink;
+  border-radius: 12px;
+  background-color: #fff0f6;
+  flex-wrap: wrap;
+}
+
+.detail img {
+  max-width: 400px;
+  width: 100%;
+  border-radius: 12px;
+  border: 2px solid hotpink;
+}
+
+.detail .info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.detail .info h2 {
+  color: hotpink;
+  margin-bottom: 0.5rem;
+}
+
+.detail .info p {
+  font-size: 1rem;
+  color: #333;
+}
+
+.detail .qty-controls button {
+  width: 35px;
+  height: 35px;
+}
+
+.detail .qty-controls span {
+  min-width: 30px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.detail button[disabled] {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.detail button:not([disabled]) {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  background-color: hotpink;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.detail button:not([disabled]):hover {
+  background-color: #ff66b2;
+}
+
+.detail .back {
+  margin-top: 1rem;
+  text-decoration: none;
+  color: hotpink;
+  font-weight: bold;
+}
+
+.detail .back:hover {
+  color: #ff66b2;
+}
+
+/* -------------------- */
+/* Cart View */
+/* -------------------- */
+.cart {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 1rem;
+  border: 2px solid hotpink;
+  border-radius: 12px;
+  background-color: #fff0f6;
+}
+
+.cart table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+}
+
+.cart th,
+.cart td {
+  border: 1px solid hotpink;
+  padding: 0.5rem;
+  text-align: center;
+}
+
+.cart button {
+  padding: 0.3rem 0.6rem;
+  border: none;
+  border-radius: 6px;
+  background-color: hotpink;
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.cart button:hover {
+  background-color: #ff66b2;
+}
+
+.cart h3 {
+  text-align: right;
+  color: hotpink;
+}
+
+/* -------------------- */
+/* Responsive */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .navbar-links {
+    width: 100%;
+    justify-content: space-around;
+    margin-top: 0.5rem;
+  }
+  .grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+  .detail {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-links {
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .actions {
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .qty-controls button {
+    width: 25px;
+    height: 25px;
+  }
 }
